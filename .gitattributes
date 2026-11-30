@@ -1,0 +1,15 @@
+# Keep source and documentation line endings stable across Windows and Unix.
+* text=auto
+*.gd text eol=lf
+*.gd.uid text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
+*.cfg text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.import text eol=lf
+*.json text eol=lf
+*.glb binary
+*.wav binary
+*.png binary

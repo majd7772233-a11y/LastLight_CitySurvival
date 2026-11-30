@@ -1,0 +1,70 @@
+{
+  "units": "metres",
+  "up_axis": "Y in exported GLB",
+  "assets": [
+    {
+      "file": "diesel_generator.glb",
+      "bytes": 91240,
+      "mesh_objects": 19,
+      "triangles_source_faces_estimate": 600,
+      "target_budget_triangles": 8000,
+      "notes": "Original low-poly diesel generator with separate tank, control panel, exhaust and service grille. 1 Blender unit = 1 metre."
+    },
+    {
+      "file": "relay_console.glb",
+      "bytes": 71352,
+      "mesh_objects": 11,
+      "triangles_source_faces_estimate": 588,
+      "target_budget_triangles": 6500,
+      "notes": "Original radio relay console with display, analog controls and signal coil socket."
+    },
+    {
+      "file": "signal_tower.glb",
+      "bytes": 637764,
+      "mesh_objects": 110,
+      "triangles_source_faces_estimate": 2752,
+      "target_budget_triangles": 8000,
+      "notes": "Original 19.5 m coastal radio lattice tower with braces, ladder, maintenance platforms, dish and amber beacon."
+    },
+    {
+      "file": "road_barricade.glb",
+      "bytes": 28432,
+      "mesh_objects": 7,
+      "triangles_source_faces_estimate": 84,
+      "target_budget_triangles": 2500,
+      "notes": "Original road barrier with reflectors and broad feet. Designed as a modular street blocker."
+    },
+    {
+      "file": "streetlamp.glb",
+      "bytes": 41432,
+      "mesh_objects": 6,
+      "triangles_source_faces_estimate": 168,
+      "target_budget_triangles": 3000,
+      "notes": "Original practical streetlamp fixture, pole and base with emissive amber lens."
+    },
+    {
+      "file": "supply_crate.glb",
+      "bytes": 25736,
+      "mesh_objects": 13,
+      "triangles_source_faces_estimate": 156,
+      "target_budget_triangles": 1800,
+      "notes": "Original weathered supply crate with separate slats, corner posts and simple stencil."
+    },
+    {
+      "file": "fuel_can.glb",
+      "bytes": 23636,
+      "mesh_objects": 5,
+      "triangles_source_faces_estimate": 84,
+      "target_budget_triangles": 1800,
+      "notes": "Original 20-litre style fuel can with handle, cap, stamped ribs and oxidized finish."
+    },
+    {
+      "file": "abandoned_sedan.glb",
+      "bytes": 84284,
+      "mesh_objects": 16,
+      "triangles_source_faces_estimate": 416,
+      "target_budget_triangles": 8000,
+      "notes": "Original compact abandoned sedan, separate shell, cabin, glass, wheels and lights."
+    }
+  ]
+}

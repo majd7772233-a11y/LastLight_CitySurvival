@@ -1,0 +1,24 @@
+# Godot / editor files
+.godot/
+.import/
+.export/
+export.cfg
+*.translation
+
+# Build output
+builds/
+dist/
+*.zip
+
+# Local-only sources and working files
+.local/
+*.blend1
+*.blend2
+*.tmp
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
