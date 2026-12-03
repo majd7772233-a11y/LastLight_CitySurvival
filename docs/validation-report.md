@@ -31,9 +31,9 @@ Command used for the complete test suite:
 ## Not run / remaining gates
 
 - **Rendered visual review:** NOT RUN. Headless checks validate scene construction and behavior, not image quality, Arabic glyph shaping at the target display size, or lighting composition.
-- **Hands-on playtest:** NOT RUN. Movement, aim, interaction reach, combat feel and pause/resume need a real mouse and keyboard pass.
-- **Windows release export:** NOT RUN. The matching Godot 4.7.1 export templates are not installed. The official all-platform template archive is 1,280,486,955 bytes; it was not downloaded as an unrequested 1.28 GB transfer. Godot requires export templates to create a release package.
-- **Packaged launch and performance profiling:** NOT RUN. These follow a successful Windows export.
+- **Hands-on playtest:** PARTIAL. The packaged GUI opened and remained responsive. Real keyboard/mouse gameplay input, interaction reach, combat feel and a complete mission playthrough were not verified because the desktop host retained foreground focus during this session.
+- **Windows release export:** PASS. Godot 4.7.1 stable Windows x86_64 Release export completed with exit code 0. The embedded-PCK executable is 110,985,520 bytes; see the detailed build record below.
+- **Packaged launch:** PASS. The exported executable completed a headless startup/quit test with exit code 0 and opened as a responsive Windows GUI process. Sustained FPS/performance profiling remains NOT RUN.
 
 ## Known scope limitations
 
@@ -42,10 +42,42 @@ Command used for the complete test suite:
 - No persistent campaign save/load exists; only user preferences persist.
 - No performance benchmark from a packaged build has been recorded.
 
-## Windows export preparation
+## Windows export command
 
-A `Windows Desktop` export preset is included. After installing the matching Windows x86_64 templates through `Editor > Manage Export Templates`, export with:
+The `Windows Desktop` preset is ready and the matching Godot 4.7.1 templates are installed. The verified Release export was produced with:
 
 ```powershell
 & 'D:\Programs\Godot_v4.7.1\Godot_v4.7.1-stable_win64_console.exe' --headless --path . --export-release 'Windows Desktop' 'builds/windows/LastLight_CitySurvival.exe'
 ```
+
+## Windows x86_64 Release Build - 2026-12-03
+
+### Export templates
+
+- Official Godot template version: `4.7.1.stable`.
+- Downloaded archive: `D:\Tools\Godot\Downloads\Godot_v4.7.1-stable_export_templates.tpz`.
+- Archive size: `1,280,486,955` bytes.
+- Archive SHA-256: `86409db6200b6f8fd3230989c2d2002851f3dd18acf11d7bdbafddf5a0dd0f72`.
+- The download resumed from the existing partial byte-range files; completed parts were not downloaded again.
+- Windows x86_64 debug/release templates and console wrappers were extracted and CRC/SHA-256 verified at `%APPDATA%\Godot\export_templates\4.7.1.stable`. `version.txt` reports `4.7.1.stable`.
+
+### Release artifact
+
+- Export command: `Godot_v4.7.1-stable_win64_console.exe --headless --path . --export-release "Windows Desktop" "builds/windows/LastLight_CitySurvival.exe"`.
+- Result: **PASS**, exit code `0`.
+- Artifact: `builds/windows/LastLight_CitySurvival.exe`.
+- Size: `110,985,520` bytes.
+- PE machine: `0x8664` (Windows x86_64).
+- Embedded Godot PCK marker: `GDPC` detected.
+- Artifact SHA-256: `f564c8c1cca5178c4a60093127241fd42e5eabd3f0dd25c2be293cd233bc9aef`.
+
+### Runtime and regression checks
+
+- Packaged headless startup: **PASS**, exit code `0`; log: `D:\Tools\Godot\Downloads\LastLight_packaged_headless_verified.log`.
+- Packaged GUI startup: **PASS**. Window title `LAST LIGHT: CITY SURVIVAL`; process remained responsive at the latest inspection, with a working-set sample of approximately `388.4 MB`.
+- Packaged runtime log: `%APPDATA%\Godot\app_userdata\LAST LIGHT- CITY SURVIVAL\logs\godot2026-12-03T14.39.19.log`; no `ERROR`, `SCRIPT ERROR` or `WARNING` markers found.
+- Source regression suite: **PASS (62 assertions)**, exit code `0` after the export.
+- Existing eight GLB models and the project's audio resources were included in the export pack.
+- Rendered visual review, direct in-game input testing and a full mission playthrough remain unverified; the host desktop retained foreground focus during attempted UI interaction. Sustained FPS profiling was not performed.
+
+The verified `.tpz` archive and the resumable downloader/installer scripts are retained under `D:\Tools\Godot\Downloads` for future rebuilds without another template download.
