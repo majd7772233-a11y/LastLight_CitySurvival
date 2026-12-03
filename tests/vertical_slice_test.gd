@@ -30,6 +30,11 @@ func _run() -> void:
 		await get_tree().process_frame
 		_expect(menu.background != null and menu.background.texture != null, "Main menu key art loads")
 		_expect(menu.title_label.text == "LAST LIGHT", "Main menu title is initialized")
+		var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+		var title_rect: Rect2 = menu.title_label.get_global_rect()
+		var menu_rect: Rect2 = menu.start_button.get_global_rect()
+		_expect(title_rect.position.x >= 0.0 and title_rect.end.x <= viewport_size.x and title_rect.position.y >= 0.0 and title_rect.end.y <= viewport_size.y, "Main menu title stays inside the visible viewport")
+		_expect(menu_rect.position.x >= 0.0 and menu_rect.end.x <= viewport_size.x and menu_rect.position.y >= 0.0 and menu_rect.end.y <= viewport_size.y, "Main menu start button stays inside the visible viewport")
 		_expect(GameState.get_text("subtitle").unicode_at(0) >= 0x0600, "Arabic localization contains real Arabic Unicode")
 		_expect(menu.start_button.pressed.is_connected(Callable(menu, "_start_game")), "Start button is connected to the game entry point")
 		_expect(menu.quit_button.pressed.is_connected(Callable(menu, "_quit_game")), "Quit button is connected")
@@ -79,6 +84,14 @@ func _run() -> void:
 	_expect(world != null, "World root is created")
 	_expect(game.get_node_or_null("Player") != null, "Player controller is created")
 	_expect(game.get_node_or_null("HUD") != null, "HUD is created")
+	var hud_node: Node = game.get_node_or_null("HUD")
+	var viewport_rect: Rect2 = Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size)
+	var hud_inventory: Label = hud_node.get("inventory_label") as Label if hud_node != null else null
+	var hud_objective: Label = hud_node.get("objective_label") as Label if hud_node != null else null
+	var hud_interaction: Label = hud_node.get("interaction_label") as Label if hud_node != null else null
+	_expect(hud_inventory != null and viewport_rect.encloses(hud_inventory.get_global_rect()), "HUD inventory text stays inside the visible viewport")
+	_expect(hud_objective != null and viewport_rect.encloses(hud_objective.get_global_rect()), "HUD objective text stays inside the visible viewport")
+	_expect(hud_interaction != null and viewport_rect.encloses(hud_interaction.get_global_rect()), "HUD interaction prompt stays inside the visible viewport")
 	_expect(world != null and world.get_node_or_null("SM_Hero_DieselGenerator") != null, "Authored diesel generator is instanced")
 	_expect(world != null and world.get_node_or_null("SM_Hero_RelayTower") != null, "Authored signal tower is instanced")
 	_expect(world != null and world.get_node_or_null("SM_Hero_RelayConsole") != null, "Authored relay console is instanced")

@@ -28,6 +28,7 @@ func _build_menu() -> void:
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var texture_path := "res://assets/ui/title_keyart.png"
 	if ResourceLoader.exists(texture_path):
 		background.texture = load(texture_path)
@@ -42,19 +43,22 @@ func _build_menu() -> void:
 	add_child(darken)
 
 	var left_gradient := ColorRect.new()
-	left_gradient.set_anchors_preset(Control.PRESET_LEFT_WIDE)
+	left_gradient.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	left_gradient.anchor_right = 0.64
 	left_gradient.color = Color(0.003, 0.012, 0.02, 0.32)
 	left_gradient.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(left_gradient)
 
 	var top_line := ColorRect.new()
+	add_child(top_line)
+	top_line.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	top_line.position = Vector2(70, 68)
 	top_line.size = Vector2(92, 3)
 	top_line.color = Color(1.0, 0.47, 0.19, 0.95)
-	add_child(top_line)
 
 	title_label = Label.new()
+	add_child(title_label)
+	title_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	title_label.position = Vector2(66, 78)
 	title_label.size = Vector2(690, 112)
 	title_label.text = "LAST LIGHT"
@@ -63,25 +67,28 @@ func _build_menu() -> void:
 	title_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	title_label.add_theme_constant_override("shadow_offset_x", 3)
 	title_label.add_theme_constant_override("shadow_offset_y", 4)
-	add_child(title_label)
 
 	subtitle_label = Label.new()
+	add_child(subtitle_label)
+	subtitle_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	subtitle_label.position = Vector2(72, 190)
 	subtitle_label.size = Vector2(680, 48)
 	subtitle_label.add_theme_font_size_override("font_size", 21)
 	subtitle_label.add_theme_color_override("font_color", Color(0.76, 0.85, 0.87))
-	add_child(subtitle_label)
 
 	var tagline := Label.new()
+	add_child(tagline)
+	tagline.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	tagline.position = Vector2(74, 254)
 	tagline.size = Vector2(570, 32)
 	tagline.text = "A COASTAL CITY. ONE LAST SIGNAL."
 	tagline.add_theme_font_size_override("font_size", 12)
 	tagline.add_theme_color_override("font_color", Color(0.94, 0.55, 0.26))
 	tagline.add_theme_constant_override("letter_spacing", 2)
-	add_child(tagline)
 
 	var menu_panel := PanelContainer.new()
+	add_child(menu_panel)
+	menu_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	menu_panel.position = Vector2(70, 390)
 	menu_panel.custom_minimum_size = Vector2(390, 300)
 	menu_panel.size = Vector2(390, 300)
@@ -95,7 +102,6 @@ func _build_menu() -> void:
 	panel_style.content_margin_top = 20
 	panel_style.content_margin_bottom = 20
 	menu_panel.add_theme_stylebox_override("panel", panel_style)
-	add_child(menu_panel)
 
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation", 13)
@@ -106,6 +112,8 @@ func _build_menu() -> void:
 	quit_button = _button(stack, "quit", _quit_game)
 
 	settings_panel = PanelContainer.new()
+	add_child(settings_panel)
+	settings_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	settings_panel.position = Vector2(490, 350)
 	settings_panel.custom_minimum_size = Vector2(430, 330)
 	settings_panel.size = Vector2(430, 330)
@@ -113,7 +121,6 @@ func _build_menu() -> void:
 	var setting_style := panel_style.duplicate() as StyleBoxFlat
 	setting_style.bg_color = Color(0.012, 0.03, 0.04, 0.94)
 	settings_panel.add_theme_stylebox_override("panel", setting_style)
-	add_child(settings_panel)
 	var settings_stack := VBoxContainer.new()
 	settings_stack.add_theme_constant_override("separation", 7)
 	settings_panel.add_child(settings_stack)
@@ -159,10 +166,8 @@ func _build_menu() -> void:
 	settings_stack.add_child(volume_slider)
 
 	var footer := Label.new()
-	footer.anchor_left = 0.0
-	footer.anchor_top = 1.0
-	footer.anchor_right = 0.0
-	footer.anchor_bottom = 1.0
+	add_child(footer)
+	footer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	footer.offset_left = 72
 	footer.offset_top = -42
 	footer.offset_right = 800
@@ -170,13 +175,10 @@ func _build_menu() -> void:
 	footer.text = "SINGLE PLAYER  •  OFFLINE  •  GODOT 4"
 	footer.add_theme_font_size_override("font_size", 11)
 	footer.add_theme_color_override("font_color", Color(0.55, 0.66, 0.69))
-	add_child(footer)
 
 	var version := Label.new()
-	version.anchor_left = 1.0
-	version.anchor_top = 1.0
-	version.anchor_right = 1.0
-	version.anchor_bottom = 1.0
+	add_child(version)
+	version.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	version.offset_left = -220
 	version.offset_top = -42
 	version.offset_right = -72
@@ -185,7 +187,6 @@ func _build_menu() -> void:
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	version.add_theme_font_size_override("font_size", 11)
 	version.add_theme_color_override("font_color", Color(0.55, 0.66, 0.69))
-	add_child(version)
 
 func _button(parent: Node, key: String, callback: Callable, primary: bool = false) -> Button:
 	var button := Button.new()

@@ -46,35 +46,52 @@ func _build_ui() -> void:
 	objective_label = _label(objective_panel, "", Vector2(18, 36), Vector2(325, 80), 16, Color(0.88, 0.92, 0.92))
 	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
-	var inventory_panel := _panel(ui_root, Vector2(28, -118), Vector2(365, 92), Color(0.018, 0.034, 0.045, 0.78))
-	inventory_panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	var inventory_panel := _panel(ui_root, Vector2.ZERO, Vector2(365, 92), Color(0.018, 0.034, 0.045, 0.78))
+	inventory_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	inventory_panel.offset_left = 28
+	inventory_panel.offset_top = -118
+	inventory_panel.offset_right = 393
+	inventory_panel.offset_bottom = -26
 	inventory_label = _label(inventory_panel, "", Vector2(18, 18), Vector2(330, 58), 15, Color(0.83, 0.89, 0.9))
 	inventory_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	interaction_label = _label(ui_root, "", Vector2.ZERO, Vector2(620, 42), 18, Color(0.96, 0.88, 0.7))
-	interaction_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	interaction_label.position = Vector2(-310, -150)
+	interaction_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	interaction_label.offset_left = -310
+	interaction_label.offset_top = -150
+	interaction_label.offset_right = 310
+	interaction_label.offset_bottom = -108
 	interaction_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	interaction_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	interaction_label.add_theme_constant_override("shadow_offset_x", 2)
 	interaction_label.add_theme_constant_override("shadow_offset_y", 2)
 
 	var crosshair := _label(ui_root, "•", Vector2.ZERO, Vector2(24, 24), 24, Color(0.78, 0.91, 0.93, 0.85))
-	crosshair.set_anchors_preset(Control.PRESET_CENTER)
-	crosshair.position = Vector2(-12, -17)
+	crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	crosshair.offset_left = -12
+	crosshair.offset_top = -17
+	crosshair.offset_right = 12
+	crosshair.offset_bottom = 7
 	crosshair.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	crosshair.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 	notification_label = _label(ui_root, "", Vector2.ZERO, Vector2(700, 52), 17, Color(1.0, 0.79, 0.5))
-	notification_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	notification_label.position = Vector2(-350, 46)
+	notification_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	notification_label.offset_left = -350
+	notification_label.offset_top = 46
+	notification_label.offset_right = 350
+	notification_label.offset_bottom = 98
 	notification_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	notification_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.95))
 	notification_label.add_theme_constant_override("shadow_offset_x", 2)
 	notification_label.add_theme_constant_override("shadow_offset_y", 2)
 
-	var transmission_panel := _panel(ui_root, Vector2(0, 130), Vector2(470, 76), Color(0.018, 0.034, 0.045, 0.78))
-	transmission_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	var transmission_panel := _panel(ui_root, Vector2.ZERO, Vector2(470, 76), Color(0.018, 0.034, 0.045, 0.78))
+	transmission_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	transmission_panel.offset_left = -235
+	transmission_panel.offset_top = 130
+	transmission_panel.offset_right = 235
+	transmission_panel.offset_bottom = 206
 	transmission_bar = _bar(transmission_panel, Vector2(24, 43), Vector2(422, 13), Color(0.16, 0.78, 0.86))
 	transmission_bar.max_value = 12.0
 	transmission_panel.visible = false
@@ -93,8 +110,11 @@ func _build_pause_overlay() -> void:
 	ui_root.add_child(pause_overlay)
 
 	var panel := _panel(pause_overlay, Vector2.ZERO, Vector2(440, 470), Color(0.025, 0.047, 0.058, 0.97))
-	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.position = Vector2(-220, -235)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.offset_left = -220
+	panel.offset_top = -235
+	panel.offset_right = 220
+	panel.offset_bottom = 235
 	var box := VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	box.add_theme_constant_override("separation", 14)
@@ -119,8 +139,11 @@ func _build_result_overlay() -> void:
 	result_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	ui_root.add_child(result_overlay)
 	var panel := _panel(result_overlay, Vector2.ZERO, Vector2(520, 320), Color(0.025, 0.047, 0.058, 0.98))
-	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.position = Vector2(-260, -160)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.offset_left = -260
+	panel.offset_top = -160
+	panel.offset_right = 260
+	panel.offset_bottom = 160
 	var box := VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	box.add_theme_constant_override("separation", 16)
@@ -204,7 +227,7 @@ func _update_menu_language() -> void:
 	if stack == null:
 		return
 	if stack.get_child_count() >= 6:
-		(stack.get_child(0) as Label).text = "PAUSED" if GameState.language == "en" else "متوقف مؤقتاً"
+		(stack.get_child(0) as Label).text = "PAUSED" if GameState.language == "en" else "متوقف مؤقتًا"
 		(stack.get_child(1) as Label).text = GameState.get_text("controls")
 		for index in range(2, 6):
 			var button := stack.get_child(index) as Button
@@ -238,6 +261,8 @@ func _add_button(parent: Node, key: String, callback: Callable) -> Button:
 
 func _panel(parent: Node, offset: Vector2, size: Vector2, color: Color) -> Panel:
 	var panel := Panel.new()
+	parent.add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	panel.position = offset
 	panel.custom_minimum_size = size
 	panel.size = size
@@ -247,11 +272,12 @@ func _panel(parent: Node, offset: Vector2, size: Vector2, color: Color) -> Panel
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(5)
 	panel.add_theme_stylebox_override("panel", style)
-	parent.add_child(panel)
 	return panel
 
 func _label(parent: Node, text: String, offset: Vector2, size: Vector2, font_size: int, color: Color) -> Label:
 	var label := Label.new()
+	parent.add_child(label)
+	label.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	label.text = text
 	label.position = offset
 	label.custom_minimum_size = size
@@ -261,11 +287,12 @@ func _label(parent: Node, text: String, offset: Vector2, size: Vector2, font_siz
 	label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.75))
 	label.add_theme_constant_override("shadow_offset_x", 1)
 	label.add_theme_constant_override("shadow_offset_y", 1)
-	parent.add_child(label)
 	return label
 
 func _bar(parent: Node, offset: Vector2, size: Vector2, fill_color: Color) -> ProgressBar:
 	var bar := ProgressBar.new()
+	parent.add_child(bar)
+	bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	bar.position = offset
 	bar.custom_minimum_size = size
 	bar.size = size
@@ -280,7 +307,6 @@ func _bar(parent: Node, offset: Vector2, size: Vector2, fill_color: Color) -> Pr
 	fill.set_corner_radius_all(3)
 	bar.add_theme_stylebox_override("background", background)
 	bar.add_theme_stylebox_override("fill", fill)
-	parent.add_child(bar)
 	return bar
 
 func _on_mission_finished(won: bool, _reason: String) -> void:
